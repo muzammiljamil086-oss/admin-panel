@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Admin Panel</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-shopping-cart text-primary"></i>
+                    <span class="logo-text">AdminPro</span>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active" data-target="dashboard"><a href="#"><i class="fas fa-home"></i>
+                        <span>Dashboard</span></a></li>
+                <li data-target="products"><a href="#"><i class="fas fa-box"></i> <span>Products</span></a></li>
+                <li data-target="orders"><a href="#"><i class="fas fa-shopping-bag"></i> <span>Orders</span></a></li>
+                <li data-target="customers"><a href="#"><i class="fas fa-users"></i> <span>Customers</span></a></li>
+                <li data-target="reports"><a href="#"><i class="fas fa-chart-line"></i> <span>Reports</span></a></li>
+                <li data-target="settings"><a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <button id="sidebarToggle" class="icon-btn" aria-label="Toggle Sidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search..." aria-label="Search">
+                    </div>
+                </div>
+                <div class="navbar-right">
+                    <button id="themeToggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="notifications-wrapper" id="notificationsWrapper">
+                        <button class="icon-btn notifications-btn" id="notifToggleBtn" aria-label="Notifications">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge">4</span>
+                        </button>
+                        <!-- Notifications Panel -->
+                        <div class="notifications-panel" id="notificationsPanel">
+                            <div class="notifications-header">
+                                <h3>Notifications</h3>
+                                <button class="mark-read-btn">Mark all as read</button>
+                            </div>
+                            <div class="notifications-list" id="notificationsList">
+                                <!-- Rendered via JS -->
+                            </div>
+                            <div class="notifications-footer">
+                                <a href="#">View All Notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-profile">
+                        <img id="navbar-avatar"
+                            src="https://ui-avatars.com/api/?name=Admin+User&background=4F46E5&color=fff"
+                            alt="User Avatar" class="avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Wrapper -->
+            <div class="content-wrapper">
+
+                <!-- DASHBOARD SECTION -->
+                <div id="dashboard" class="content-section active">
+                    <div class="page-header">
+                        <h1>Dashboard Overview</h1>
+                    </div>
+
+                    <!-- KPI Cards (6 Cards) -->
+                    <div class="kpi-grid" id="dashboard-kpis">
+                        <!-- Rendered via JS -->
+                    </div>
+
+                    <!-- Progress & Charts Row -->
+                    <div class="dashboard-grid-2col">
+                        <!-- Circular Progress & Timeline -->
+                        <div class="side-panel-col">
+                            <!-- Progress Indicators -->
+                            <div class="card progress-card">
+                                <div class="card-header">
+                                    <h2>Goal Tracking</h2>
+                                </div>
+                                <div class="card-body">
+                                    <div class="progress-row">
+                                        <div class="progress-item">
+                                            <div class="circular-progress" data-percentage="85" id="ordersProgress">
+                                                <div class="inner-circle">
+                                                    <span class="progress-value">0%</span>
+                                                </div>
+                                            </div>
+                                            <p>Orders Completed</p>
+                                        </div>
+                                        <div class="progress-item">
+                                            <div class="circular-progress" data-percentage="72" id="revenueProgress">
+                                                <div class="inner-circle">
+                                                    <span class="progress-value">0%</span>
+                                                </div>
+                                            </div>
+                                            <p>Monthly Target</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Activity Timeline -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2>Activity Timeline</h2>
+                                </div>
+                                <div class="card-body">
+                                    <div class="timeline" id="activityTimeline">
+                                        <!-- Rendered via JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Chart Row -->
+                        <div class="main-panel-col">
+                            <!-- Chart Section -->
+                            <div class="chart-section card">
+                                <div class="card-header">
+                                    <h2>Revenue Trend</h2>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="revenueChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Top Selling Products Row -->
+                            <div class="table-section card">
+                                <div class="card-header table-header">
+                                    <h2>Top Selling Products</h2>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Product</th>
+                                                    <th>Category</th>
+                                                    <th>Revenue</th>
+                                                    <th>Units Sold</th>
+                                                    <th>Trend</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="top-selling-table-body">
+                                                <!-- Rendered via JS -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUCTS SECTION -->
+                <div id="products" class="content-section">
+                    <div class="page-header">
+                        <h1>Products Management</h1>
+                        <button id="addProductBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Product
+                        </button>
+                    </div>
+                    <div class="table-section card">
+                        <div class="card-header table-header">
+                            <h2>All Products</h2>
+                            <div class="table-actions">
+                                <div class="search-bar small">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="productSearch" placeholder="Filter products...">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product Info</th>
+                                            <th>Category</th>
+                                            <th>Stock</th>
+                                            <th>Price</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="products-table-body">
+                                        <!-- Rendered via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ORDERS SECTION -->
+                <div id="orders" class="content-section">
+                    <div class="page-header">
+                        <h1>Orders</h1>
+                    </div>
+                    <!-- Recent Orders Full Screen Table -->
+                    <div class="table-section card">
+                        <div class="card-header table-header">
+                            <h2>Recent Orders</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer Name</th>
+                                            <th>Product Name</th>
+                                            <th>Date</th>
+                                            <th>Quantity</th>
+                                            <th>Total Price</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="orders-table-body">
+                                        <!-- Rendered via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CUSTOMERS SECTION -->
+                <div id="customers" class="content-section">
+                    <div class="page-header">
+                        <h1>Customers</h1>
+                    </div>
+                    <div class="table-section card">
+                        <div class="card-header table-header">
+                            <h2>Customer Roster</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Registered Date</th>
+                                            <th>Total Orders</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="customers-table-body">
+                                        <!-- Rendered via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REPORTS SECTION -->
+                <div id="reports" class="content-section">
+                    <div class="page-header">
+                        <h1>Monthly Reports</h1>
+                    </div>
+                    <div class="chart-section card">
+                        <div class="card-header">
+                            <h2>Monthly Sales Report</h2>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="reportsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS SECTION -->
+                <div id="settings" class="content-section">
+                    <div class="page-header">
+                        <h1>Profile Settings</h1>
+                    </div>
+                    <div class="card settings-card">
+                        <div class="card-header">
+                            <h2>Account Details</h2>
+                        </div>
+                        <div class="card-body">
+                            <form id="settingsForm" class="settings-form">
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input type="text" id="settingName" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="settingEmail" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label>Role</label>
+                                    <input type="text" id="settingRole" disabled>
+                                </div>
+                                <div class="form-group toggle-group">
+                                    <label>Email Notifications</label>
+                                    <label class="switch">
+                                        <input type="checkbox" id="settingNotif" disabled>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add New Product</h2>
+                <button class="close-modal" id="closeModalBtn" aria-label="Close Modal"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="addProductForm">
+                    <div class="form-group">
+                        <label for="productName">Product Name</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productCategory">Category</label>
+                        <select id="productCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Home">Home</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Price ($)</label>
+                            <input type="number" id="productPrice" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productStock">Stock Quantity</label>
+                            <input type="number" id="productStock" min="0" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="cancelModalBtn">Cancel</button>
+                <button type="submit" form="addProductForm" class="btn btn-primary">Save Product</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
